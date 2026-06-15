@@ -1,4 +1,5 @@
 import styles from './column-modal.module.css';
+import { memo } from 'react';
 
 type ColumnModalProps = {
   isOpen: boolean;
@@ -8,7 +9,7 @@ type ColumnModalProps = {
   onClose: () => void;
 };
 
-export const ColumnModal = ({
+export const ColumnModalComponent = ({
   isOpen,
   availableColumns,
   selectedColumns,
@@ -47,3 +48,5 @@ export const ColumnModal = ({
     </div>
   );
 };
+
+export const ColumnModal = memo(ColumnModalComponent);
