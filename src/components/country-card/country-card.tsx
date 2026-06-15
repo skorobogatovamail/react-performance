@@ -1,10 +1,6 @@
 import type { Country, YearData } from '../../types';
 import { DataTable } from '../data-table/data-table';
-import {
-  getPopulationForYear,
-  getCo2ForYear,
-  // createYearDataMap,
-} from '../../utils/data-transformers';
+import { getPopulationForYear, getCo2ForYear } from '../../utils/data-transformers';
 import { formatNumber } from '../../utils/format-utils';
 
 import styles from './country-card.module.css';
