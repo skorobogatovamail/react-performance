@@ -1,24 +1,30 @@
-import type { Country } from '../../types';
+import type { Country, YearData } from '../../types';
 import { DataTable } from '../data-table/data-table';
 import {
   getPopulationForYear,
   getCo2ForYear,
-  createYearDataMap,
+  // createYearDataMap,
 } from '../../utils/data-transformers';
 import { formatNumber } from '../../utils/format-utils';
 
 import styles from './country-card.module.css';
+import { memo } from 'react';
 
 type CountryCardProps = {
   country: Country;
   selectedYear: number;
   selectedColumns: string[];
+  yearDataMap: Record<string, Map<number, YearData>>;
 };
 
-export const CountryCard = ({ country, selectedYear, selectedColumns }: CountryCardProps) => {
-  const yearDataMap = createYearDataMap(country.data);
-  const population = getPopulationForYear(yearDataMap, selectedYear);
-  const co2 = getCo2ForYear(yearDataMap, selectedYear);
+export const CountryCardComponent = ({
+  country,
+  selectedYear,
+  selectedColumns,
+  yearDataMap,
+}: CountryCardProps) => {
+  const population = getPopulationForYear(yearDataMap[country.id], selectedYear);
+  const co2 = getCo2ForYear(yearDataMap[country.id], selectedYear);
 
   return (
     <div className={styles.card}>
@@ -40,3 +46,5 @@ export const CountryCard = ({ country, selectedYear, selectedColumns }: CountryC
     </div>
   );
 };
+
+export const CountryCard = memo(CountryCardComponent);
